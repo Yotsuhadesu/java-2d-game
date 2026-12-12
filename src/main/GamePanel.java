@@ -1,8 +1,11 @@
+package main;
+
 import javax.swing.JPanel;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import entity.Player;
 
 /**
  * 
@@ -14,7 +17,7 @@ public class GamePanel extends JPanel implements Runnable { // implement Runnabl
     final int originalTileSize = 16;    // 16x16 tile, will serve as the default size for characters, NPCs, map tiles, and etc.
     final int scale = 3;    // scale the originalTileSize as it will look tiny on monitors with higher resolutions
 
-    final int tileSize = originalTileSize * scale;  // Actual Tile Size: 48*48
+    final public int tileSize = originalTileSize * scale;  // Actual Tile Size: 48*48
     final int maxScreenCol = 16;
     final int maxScreenRow = 12;
     final int screenWidth = tileSize * maxScreenCol;    // Screen Width: 768 pixels
@@ -25,6 +28,7 @@ public class GamePanel extends JPanel implements Runnable { // implement Runnabl
 
     KeyHandler keyH = new KeyHandler();
     Thread gameThread;  // create a game clock
+    Player player = new Player(this, keyH);
 
     // Player's default position
     int playerX = 100;
@@ -101,27 +105,14 @@ public class GamePanel extends JPanel implements Runnable { // implement Runnabl
     }
 
     public void update() {
-        // Upper left corner is X: 0, Y: 0
-        if (keyH.upPressed == true) {
-            playerY -= playerSpeed;
-        }
-        if (keyH.downPressed == true) {
-            playerY += playerSpeed;
-        }
-        if (keyH.leftPressed == true) {
-            playerX -= playerSpeed;
-        }
-        if (keyH.rightPressed == true) {
-            playerX += playerSpeed;
-        }
+        player.update();
     }
 
     // Graphics class has many functions to draw objects on the screen.
     public void paintComponent(Graphics g) {  // built-in method
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g;
-        g2.setColor(Color.white);
-        g2.fillRect(playerX, playerY, tileSize, tileSize);    // draws a rectangle and fills it with a specified color
+        player.draw(g2);
         g2.dispose();   // release resources done
     }
 }
