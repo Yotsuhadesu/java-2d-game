@@ -5,6 +5,10 @@ A repository for my first Java 2D game by following RyiSnow's "How to Make a 2D 
     - Window and Tile Size
 - [x] Game Loop and Key Input
     - Key Handling and Game Loops (Sleep Method, Delta Method)
-- [ ] Sprites and Animation
-- [ ] Drawing Tiles
+- [x] Sprites and Animation
+    - Sprite Creation and Rendering
+    - Directional Walking Animation
+- [x] Drawing Tiles
+    - Map Tile Creation and Rendering
+    - Map Creation
 - [ ] World and Camera

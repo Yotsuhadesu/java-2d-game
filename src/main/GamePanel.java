@@ -6,6 +6,7 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import entity.Player;
+import tile.TileManager;
 
 /**
  * 
@@ -17,9 +18,9 @@ public class GamePanel extends JPanel implements Runnable { // implement Runnabl
     final int originalTileSize = 16;    // 16x16 tile, will serve as the default size for characters, NPCs, map tiles, and etc.
     final int scale = 3;    // scale the originalTileSize as it will look tiny on monitors with higher resolutions
 
-    final public int tileSize = originalTileSize * scale;  // Actual Tile Size: 48*48
-    final int maxScreenCol = 16;
-    final int maxScreenRow = 12;
+    public final int tileSize = originalTileSize * scale;  // Actual Tile Size: 48*48
+    public final int maxScreenCol = 16;
+    public final int maxScreenRow = 12;
     final int screenWidth = tileSize * maxScreenCol;    // Screen Width: 768 pixels
     final int screenHeight = tileSize * maxScreenRow;   // Screen Height: 576 pixels
 
@@ -29,6 +30,7 @@ public class GamePanel extends JPanel implements Runnable { // implement Runnabl
     KeyHandler keyH = new KeyHandler();
     Thread gameThread;  // create a game clock
     Player player = new Player(this, keyH);
+    TileManager tileManager = new TileManager(this);
 
     // Player's default position
     int playerX = 100;
@@ -112,6 +114,7 @@ public class GamePanel extends JPanel implements Runnable { // implement Runnabl
     public void paintComponent(Graphics g) {  // built-in method
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g;
+        tileManager.draw(g2);
         player.draw(g2);
         g2.dispose();   // release resources done
     }
