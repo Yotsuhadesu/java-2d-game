@@ -21,21 +21,22 @@ public class GamePanel extends JPanel implements Runnable { // implement Runnabl
     public final int tileSize = originalTileSize * scale;  // Actual Tile Size: 48*48
     public final int maxScreenCol = 16;
     public final int maxScreenRow = 12;
-    final int screenWidth = tileSize * maxScreenCol;    // Screen Width: 768 pixels
-    final int screenHeight = tileSize * maxScreenRow;   // Screen Height: 576 pixels
+    public final int screenWidth = tileSize * maxScreenCol;    // Screen Width: 768 pixels
+    public final int screenHeight = tileSize * maxScreenRow;   // Screen Height: 576 pixels
+
+    // world settings
+    public final int maxWorldCol = 50;
+    public final int maxWorldRow = 50;
+    public final int maxWorldWidth = tileSize * maxWorldCol;
+    public final int maxWorldHeight = tileSize * maxWorldRow;
 
     // FPS
     int FPS = 60;
 
     KeyHandler keyH = new KeyHandler();
     Thread gameThread;  // create a game clock
-    Player player = new Player(this, keyH);
+    public Player player = new Player(this, keyH);
     TileManager tileManager = new TileManager(this);
-
-    // Player's default position
-    int playerX = 100;
-    int playerY = 100;
-    int playerSpeed = 4; 
 
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -49,38 +50,6 @@ public class GamePanel extends JPanel implements Runnable { // implement Runnabl
         gameThread = new Thread(this);  // this = the class
         gameThread.start();
     }
-
-    /*
-    Sleep Game Loop Method
-    @Override 
-    public void run() {
-        double drawInterval = 1000000000/FPS;   // draw the screen every 0.016 seconds
-        double nextDrawTime = System.nanoTime() + drawInterval;
-
-        while (gameThread != null) {
-            // UPDATE: update information
-            update();
-
-            // DRAW: draw the screen with the updated information
-            repaint();  
-
-            try {
-                double remainingTime = nextDrawTime - System.nanoTime();
-                remainingTime = remainingTime / 1000000;
-
-                if (remainingTime < 0) {
-                    remainingTime = 0;
-                }
-
-                Thread.sleep((long) remainingTime);
-
-                nextDrawTime += drawInterval;
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-     */
 
     // Delta Game Loop Method
     @Override 

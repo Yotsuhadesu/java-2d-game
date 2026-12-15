@@ -11,4 +11,6 @@ A repository for my first Java 2D game by following RyiSnow's "How to Make a 2D 
 - [x] Drawing Tiles
     - Map Tile Creation and Rendering
     - Map Creation
-- [ ] World and Camera
+- [x] World and Camera
+    - World Map Creation and Rendering
+    - Player-Centered Camera Implementation
