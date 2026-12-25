@@ -14,3 +14,10 @@ A repository for my first Java 2D game by following RyiSnow's "How to Make a 2D 
 - [x] World and Camera
     - World Map Creation and Rendering
     - Player-Centered Camera Implementation
+- [x] Collision Detection
+    - Setting Collision Tiles
+    - Setting the Character's Solid Area
+    - Detecting Collision Direction Wise
+- [ ] - Object Placement
+- [ ] - Object Interaction
+- [ ] - Sound

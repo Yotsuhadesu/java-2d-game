@@ -16,7 +16,7 @@ import tile.TileManager;
 public class GamePanel extends JPanel implements Runnable { // implement Runnable to run Thread
     // decide screen settings
     final int originalTileSize = 16;    // 16x16 tile, will serve as the default size for characters, NPCs, map tiles, and etc.
-    final int scale = 3;    // scale the originalTileSize as it will look tiny on monitors with higher resolutions
+    public final int scale = 3;    // scale the originalTileSize as it will look tiny on monitors with higher resolutions
 
     public final int tileSize = originalTileSize * scale;  // Actual Tile Size: 48*48
     public final int maxScreenCol = 16;
@@ -37,6 +37,7 @@ public class GamePanel extends JPanel implements Runnable { // implement Runnabl
     Thread gameThread;  // create a game clock
     public Player player = new Player(this, keyH);
     TileManager tileManager = new TileManager(this);
+    public CollissionChecker cChecker = new CollissionChecker(this);
 
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
