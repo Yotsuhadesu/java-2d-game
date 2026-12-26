@@ -18,6 +18,7 @@ A repository for my first Java 2D game by following RyiSnow's "How to Make a 2D 
     - Setting Collision Tiles
     - Setting the Character's Solid Area
     - Detecting Collision Direction Wise
-- [ ] - Object Placement
+- [x] - Object Placement
+    - Game Objects Implementation and Rendering
 - [ ] - Object Interaction
 - [ ] - Sound
