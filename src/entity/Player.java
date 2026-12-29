@@ -16,6 +16,8 @@ public class Player extends Entity {
     public final int screenX;
     public final int screenY;
 
+    int haskey = 0;
+
     public Player(GamePanel gp, KeyHandler keyH) {
         this.gp = gp;
         this.keyH = keyH;
@@ -25,6 +27,8 @@ public class Player extends Entity {
         this.screenY = gp.screenHeight / 2 - (gp.tileSize / 2);
 
         solidArea = new Rectangle(3 * gp.scale, 8 * gp.scale, 11 * gp.scale, 8 * gp.scale);
+        solidAreaDefaultX = solidArea.x;
+        solidAreaDefaultY = solidArea.y;
 
         setDefaultValues();
         getPlayerImage();
@@ -72,6 +76,10 @@ public class Player extends Entity {
             // check tile collision
             collisionOn = false;
             gp.cChecker.checkTile(this);
+
+            // check object collision
+            int objIndex = gp.cChecker.checkObject(this, true);
+            pickUpObject(objIndex);
             
             // if collision is false, player can move
             if (collisionOn == false) {
@@ -94,6 +102,26 @@ public class Player extends Entity {
             }
         }
     } 
+
+    public void pickUpObject(int i) {
+        if (i != 999) {
+            String objectName = gp.obj[i].name;
+            switch (objectName) {
+                case "Key":
+                    haskey++;
+                    gp.obj[i] = null;
+                    break;
+                case "Door":
+                    if (haskey > 0) {
+                        gp.obj[i] = null;
+                        haskey--;
+                    }
+                    break;
+                case "Chest":
+                    break;
+            }
+        }
+    }
 
     public void draw(Graphics2D g2) {
         BufferedImage image = null;

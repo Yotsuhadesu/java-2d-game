@@ -21,5 +21,8 @@ public class AssetSetter {
         gp.obj[2] = new OBJ_Chest();
         gp.obj[2].worldX = 2 * gp.tileSize;
         gp.obj[2].worldY = 2 * gp.tileSize;
+        gp.obj[3] = new OBJ_Key();
+        gp.obj[3].worldX = 26 * gp.tileSize;
+        gp.obj[3].worldY = 26 * gp.tileSize;
     }
 }

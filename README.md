@@ -20,5 +20,7 @@ A repository for my first Java 2D game by following RyiSnow's "How to Make a 2D 
     - Detecting Collision Direction Wise
 - [x] - Object Placement
     - Game Objects Implementation and Rendering
-- [ ] - Object Interaction
+- [x] - Object Interaction
+    - Set Object Solid Area and Collision
+    - Object Pickup and Unlock
 - [ ] - Sound
